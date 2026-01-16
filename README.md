@@ -1,28 +1,50 @@
-# hexhound
+<div align="center">
 
-binary file inspector (terminal-first) 🖤
+# bella cactus / hexhound
 
-hexhound reads any file and produces:
-- hex preview (first N bytes)
-- printable strings (like the classic `strings` tool)
-- basic file signature guesses (magic bytes)
-- entropy scan + little sparkline
-- optional self-contained HTML report (`--html out.html`)
+binary file inspector for quick triage: hex preview, strings, signatures, and entropy scans.
+
+![python](https://img.shields.io/badge/python-3.11%2B-0b0b0b?style=for-the-badge)
+![cli](https://img.shields.io/badge/interface-cli-ff78c8?style=for-the-badge)
+![license](https://img.shields.io/badge/license-mit-0b0b0b?style=for-the-badge)
+
+</div>
+
+---
+
+## what is this?
+
+**hexhound** is a small CLI tool for inspecting unknown files without opening heavyweight apps.
+
+it is meant for:
+- quick "what is this file?" checks
+- verifying magic bytes vs extension
+- extracting readable strings
+- spotting high-entropy blobs (packed/encrypted/compressed vibes)
+- generating a self-contained html report for sharing
+
+---
+
+## features
+
+- hex preview (head bytes)
+- strings extraction (basic ascii/utf-8 safe scan)
+- signature / magic byte hints
+- entropy scan (lightweight, windowed)
+- optional html report output
+
+---
 
 ## install
 
+requires **python 3.11+**.
+
 ```bash
+python -m venv .venv
+# windows
+.venv\Scripts\activate
+# mac/linux
+source .venv/bin/activate
+
+python -m pip install -U pip
 python -m pip install -e .
-```
-
-## usage
-
-```bash
-hexhound path/to/file.bin
-hexhound path/to/file.bin --bytes 2048 --strings 6
-hexhound path/to/file.bin --window 4096 --step 1024 --html report.html
-```
-
-## notes
-- this is v1: it’s meant to be fast + readable + hackable.
-- HTML output is dependency-free.
